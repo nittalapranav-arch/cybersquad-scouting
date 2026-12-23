@@ -52,7 +52,7 @@
     .flower-title{font-size:13px;font-weight:850;margin-bottom:12px}
     .color-row{display:flex;align-items:center;gap:9px;margin:9px 0}
     .color-row label{margin:0;flex:1;font-size:11px}
-    input[type=color]{width:40px;height:34px;min-height:34px;padding:3px;border-radius:8px;cursor:pointer}
+    .color-row .nectar-select{font-weight:800;letter-spacing:.04em;min-height:38px;padding:8px 10px;border-radius:9px;cursor:pointer}
     .flower input[type=number]{padding:9px;font-size:13px;min-height:38px}
     .field-wrap{border:1px solid #dce4ee;border-radius:13px;background:#f8fafc;padding:10px}
     .field-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
@@ -161,31 +161,31 @@
       <div class="section-head"><div class="num">04</div><div><h2>Flower scoring</h2><p class="hint">Record top and bottom Nectar colors and the other flower values.</p></div></div>
       <div class="flower-grid">
         <div class="flower"><div class="flower-title">FLOWER 01</div>
-          <div class="color-row"><label for="top1">Top Nectar</label><input id="top1" type="color" value="#f4a62a"></div>
+          <div class="color-row"><label for="top1">Top Nectar</label><select id="top1" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="between1"># Balls in between</label><input id="between1" type="number" min="0" step="1" placeholder="0"></div>
-          <div class="color-row"><label for="bottom1">Bottom Nectar</label><input id="bottom1" type="color" value="#ffffff"></div>
+          <div class="color-row"><label for="bottom1">Bottom Nectar</label><select id="bottom1" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="points1">Total points / Flower</label><input id="points1" type="number" min="0" step="1" placeholder="0"></div>
         </div>
         <div class="flower"><div class="flower-title">FLOWER 02</div>
-          <div class="color-row"><label for="top2">Top Nectar</label><input id="top2" type="color" value="#f4a62a"></div>
+          <div class="color-row"><label for="top2">Top Nectar</label><select id="top2" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="between2"># Balls in between</label><input id="between2" type="number" min="0" step="1" placeholder="0"></div>
-          <div class="color-row"><label for="bottom2">Bottom Nectar</label><input id="bottom2" type="color" value="#ffffff"></div>
+          <div class="color-row"><label for="bottom2">Bottom Nectar</label><select id="bottom2" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="points2">Total points / Flower</label><input id="points2" type="number" min="0" step="1" placeholder="0"></div>
         </div>
         <div class="flower"><div class="flower-title">FLOWER 03</div>
-          <div class="color-row"><label for="top3">Top Nectar</label><input id="top3" type="color" value="#f4a62a"></div>
+          <div class="color-row"><label for="top3">Top Nectar</label><select id="top3" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="between3"># Balls in between</label><input id="between3" type="number" min="0" step="1" placeholder="0"></div>
-          <div class="color-row"><label for="bottom3">Bottom Nectar</label><input id="bottom3" type="color" value="#ffffff"></div>
+          <div class="color-row"><label for="bottom3">Bottom Nectar</label><select id="bottom3" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="points3">Total points / Flower</label><input id="points3" type="number" min="0" step="1" placeholder="0"></div>
         </div>
         <div class="flower"><div class="flower-title">FLOWER 04</div>
-          <div class="color-row"><label for="top4">Top Nectar</label><input id="top4" type="color" value="#f4a62a"></div>
+          <div class="color-row"><label for="top4">Top Nectar</label><select id="top4" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="between4"># Balls in between</label><input id="between4" type="number" min="0" step="1" placeholder="0"></div>
-          <div class="color-row"><label for="bottom4">Bottom Nectar</label><input id="bottom4" type="color" value="#ffffff"></div>
+          <div class="color-row"><label for="bottom4">Bottom Nectar</label><select id="bottom4" class="nectar-select" onchange="styleNectarSelect(this)"><option value="YELLOW" selected>YELLOW</option><option value="BLUE">BLUE</option><option value="RED">RED</option></select></div>
           <div><label for="points4">Total points / Flower</label><input id="points4" type="number" min="0" step="1" placeholder="0"></div>
         </div>
       </div>
-      <p class="notice">Color inputs are temporary Stage 1 controls. In Stage 2, these will become tap-to-select Nectar color diagrams.</p>
+      <p class="notice">Choose the solid Nectar color: YELLOW, BLUE, or RED.</p>
     </section>
 
     <section class="section">
@@ -343,6 +343,16 @@
 
     // Google Apps Script Web App endpoint for the CyberSquad scouting spreadsheet.
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzg8TSMslYjkmqYJUbdtRFhyPysVS5uDlF1ivg96Z4etDT8_DYnqEc8L4CfvZWwvYJ8Qw/exec';
+
+    function styleNectarSelect(select) {
+      const colors = { YELLOW: ['#FACC15', '#302500'], BLUE: ['#2563EB', '#FFFFFF'], RED: ['#DC2626', '#FFFFFF'] };
+      const [background, foreground] = colors[select.value] || ['#FFFFFF', '#172033'];
+      select.style.backgroundColor = background;
+      select.style.color = foreground;
+      select.style.borderColor = background;
+    }
+
+    document.querySelectorAll('.nectar-select').forEach(styleNectarSelect);
 
     function getScoutingValue(id) {
       const el = document.getElementById(id);
